@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %} ContactMS-Update {% endblock %}
+
+{% block content %}
+<h1>ContactMS-Update Profile</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Update Contact</h4>
+                </div>
+                {% if user %}
+                <div class="card-body">
+                    <form action="/user/update_done" method="POST">
+
+                        <!-- CSRF Token -->
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <!-- user id -->
+                        <input type="hidden" name="user_id" value="{{user.id}}">
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">User Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{user.username}}"
+                                required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}">
+                        </div>
+
+                        <!-- Group -->
+                        <div class="mb-3">
+                            <label for="text" class="form-label">Group</label>
+                            {% if user.groups %}
+                            {% for g in user.groups %}
+                            <input type="text" class="form-control" id="group" name="group" value="{{ g.name }}"
+                                readonly>
+                            {% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                            {% else %}
+                            No Groups
+                            {% endif %}
+                        </div>
+
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Update Contact</button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

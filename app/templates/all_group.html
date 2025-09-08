@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %} ContactMS-Group {% endblock %}
+
+{% block content %}
+<h1>ContactMS-Group</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Group members</th>
+        </tr>
+    </thead>
+    {% if all_group %}
+    <tbody>
+        {% for group in all_group %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ group.name }}</td>
+            <td>{{ group.description }}</td>
+            <td>
+                <p>{{ group.contacts|length }} members</p>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    {% else %}
+    <div>
+        <p>No Group Added</p>
+    </div>
+    {% endif %}
+</table>
+{% endblock %}

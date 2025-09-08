@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %} ContactMS-Contact {% endblock %}
+
+{% block content %}
+<h1>ContactMS-Contact</h1>
+{% if all_contact %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Phone Number</th>
+            <th scope="col">Email</th>
+            <th scope="col">Address</th>
+            <th scope="col">Notes</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contact in all_contact %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.phone_number }}</td>
+            <td>{{ contact.email }}</td>
+            <td>{{ contact.address }}</td>
+            <td>{{ contact.notes }}</td>
+            <td>
+                <div class="d-flex gap-2">
+                    <form action="{{ url_for('contact.update_data', contact_id=contact.id )}}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-danger">Update</button>
+                    </form>
+                    <form action="{{ url_for('contact.delete_data', contact_id=contact.id )}}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="std_id">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                    <button type="button"  onclick="document.getElementById('contact_id_field').value = '{{ contact.id }}'; console.log('{{ contact.id }}');"  class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#list">
+                        Add to contact
+                    </button>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="list" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Group List</h1>
+            </div>
+            <form action="{{ url_for('user.add_contact_group') }}" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="contact_id" id="contact_id_field">
+
+                    {% if all_groups %}
+                    {% for group in all_groups %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="group_id" id="group{{ group.id }}"
+                            value="{{ group.id }}">
+                        <label class="form-check-label" for="group{{ group.id }}">
+                            {{ group.name }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <strong>
+                        <p>No group found</p>
+                    </strong>
+                    {% endif %}
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary" {% if not all_groups %}disabled{% endif %}>Add
+                        it</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
